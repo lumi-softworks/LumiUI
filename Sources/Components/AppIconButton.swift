@@ -66,6 +66,29 @@ public struct AppIconButton: View {
     }
 
     private var backgroundColor: Color {
+        AppIconButtonMetrics.backgroundColor(theme: theme, isActive: isActive, isHovered: isHovered)
+    }
+
+    private var borderColor: Color {
+        AppIconButtonMetrics.borderColor(theme: theme, isActive: isActive, isHovered: isHovered)
+    }
+
+    private var iconFont: Font {
+        AppIconButtonMetrics.iconFont(size: size)
+    }
+
+    private var labelFont: Font {
+        AppIconButtonMetrics.labelFont(size: size)
+    }
+
+    var resolvedContentPadding: CGFloat {
+        AppIconButtonMetrics.contentPadding(size: size)
+    }
+}
+
+/// `AppIconButton` 与其菜单变体共用的度量，保证两者外观逐像素一致。
+enum AppIconButtonMetrics {
+    static func backgroundColor(theme: any LumiUITheme, isActive: Bool, isHovered: Bool) -> Color {
         if isActive {
             theme.textSecondary.opacity(0.16)
         } else if isHovered {
@@ -75,7 +98,7 @@ public struct AppIconButton: View {
         }
     }
 
-    private var borderColor: Color {
+    static func borderColor(theme: any LumiUITheme, isActive: Bool, isHovered: Bool) -> Color {
         if isActive {
             theme.textSecondary.opacity(0.22)
         } else if isHovered {
@@ -85,7 +108,7 @@ public struct AppIconButton: View {
         }
     }
 
-    private var iconFont: Font {
+    static func iconFont(size: AppIconButton.Size) -> Font {
         switch size {
         case .compact:
             .system(size: 10, weight: .medium)
@@ -94,7 +117,7 @@ public struct AppIconButton: View {
         }
     }
 
-    private var labelFont: Font {
+    static func labelFont(size: AppIconButton.Size) -> Font {
         switch size {
         case .compact:
             .system(size: 11, weight: .medium)
@@ -103,7 +126,7 @@ public struct AppIconButton: View {
         }
     }
 
-    var resolvedContentPadding: CGFloat {
+    static func contentPadding(size: AppIconButton.Size) -> CGFloat {
         switch size {
         case .compact:
             6

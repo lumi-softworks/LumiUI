@@ -5,8 +5,6 @@ import SwiftUI
 /// 覆盖 `AppErrorBanner`（仅 error + retry）之外的状态场景
 /// （Cisum 贡献）。
 public struct AppStatusBanner: View {
-    @LumiTheme private var theme
-
     public enum Kind {
         case loading
         case success
@@ -32,55 +30,7 @@ public struct AppStatusBanner: View {
     }
 
     public var body: some View {
-        HStack(spacing: 12) {
-            if kind == .loading {
-                ProgressView()
-                    .scaleEffect(0.9)
-            } else {
-                Image(systemName: icon)
-                    .font(.title3)
-                    .foregroundColor(tint)
-            }
-
-            VStack(alignment: .leading, spacing: 4) {
-                title
-                    .font(AppUI.Typography.bodyEmphasized)
-                    .foregroundColor(theme.textPrimary)
-                if let message {
-                    message
-                        .font(AppUI.Typography.caption1)
-                        .foregroundColor(theme.textSecondary)
-                }
-            }
-
-            Spacer()
-        }
-        .padding(AppUI.Spacing.md)
-        .appSurface(
-            style: .custom(theme.elevatedSurface.opacity(0.86)),
-            cornerRadius: 8,
-            borderColor: tint.opacity(0.18),
-            lineWidth: 1
-        )
-    }
-
-    private var tint: Color {
-        switch kind {
-        case .loading, .info: theme.info
-        case .success: theme.success
-        case .warning: theme.warning
-        case .error: theme.error
-        }
-    }
-
-    private var icon: String {
-        switch kind {
-        case .loading: "progress.indicator"
-        case .success: "checkmark.circle.fill"
-        case .warning: "exclamationmark.triangle.fill"
-        case .error: "xmark.octagon.fill"
-        case .info: "info.circle.fill"
-        }
+        AppActionBanner(kind: kind, title: title, message: message, actions: EmptyView())
     }
 }
 

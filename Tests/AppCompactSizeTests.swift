@@ -29,4 +29,15 @@ struct AppCompactSizeTests {
         #expect(compact.contentPadding.top == 20)
         #expect(compact.contentPadding.leading == 12)
     }
+
+    @Test
+    @MainActor
+    func emptyStateInlineMetrics() {
+        let inline = AppEmptyState(icon: "tray", title: "Empty", size: .inline)
+
+        #expect(inline.iconSize == 0)
+        #expect(inline.spacing == 2)
+        #expect(inline.contentPadding.top == 4)
+        #expect(inline.contentPadding.leading == 4)
+    }
 }

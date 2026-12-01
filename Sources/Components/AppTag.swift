@@ -7,6 +7,10 @@ public struct AppTag: View {
     public enum Style {
         case subtle
         case accent
+        case success
+        case warning
+        case error
+        case info
     }
 
     let title: String
@@ -56,39 +60,74 @@ public struct AppTag: View {
         }
     }
 
+    private var semanticTint: Color? {
+        switch style {
+        case .subtle, .accent:
+            nil
+        case .success:
+            theme.success
+        case .warning:
+            theme.warning
+        case .error:
+            theme.error
+        case .info:
+            theme.info
+        }
+    }
+
     private var foregroundColor: Color {
+        if let semanticTint {
+            return semanticTint
+        }
         switch style {
         case .subtle:
-            theme.textSecondary
+            return theme.textSecondary
         case .accent:
-            theme.textPrimary
+            return theme.textPrimary
+        default:
+            return theme.textSecondary
         }
     }
 
     private var backgroundColor: Color {
+        if let semanticTint {
+            return semanticTint.opacity(isHovered ? 0.22 : 0.14)
+        }
         switch style {
         case .subtle:
-            isHovered ? theme.textSecondary.opacity(0.16) : theme.textSecondary.opacity(0.10)
+            return isHovered ? theme.textSecondary.opacity(0.16) : theme.textSecondary.opacity(0.10)
         case .accent:
-            isHovered ? theme.primary.opacity(0.22) : theme.primary.opacity(0.14)
+            return isHovered ? theme.primary.opacity(0.22) : theme.primary.opacity(0.14)
+        default:
+            return theme.textSecondary.opacity(0.10)
         }
     }
 
     private var borderColor: Color {
+        if let semanticTint {
+            return semanticTint.opacity(isHovered ? 0.40 : 0.25)
+        }
         switch style {
         case .subtle:
-            isHovered ? theme.textSecondary.opacity(0.20) : Color.white.opacity(0.06)
+            return isHovered ? theme.textSecondary.opacity(0.20) : Color.white.opacity(0.06)
         case .accent:
-            isHovered ? theme.primary.opacity(0.40) : theme.primary.opacity(0.25)
+            return isHovered ? theme.primary.opacity(0.40) : theme.primary.opacity(0.25)
+        default:
+            return Color.clear
         }
     }
 
     private var hoverShadowColor: Color {
+        if let semanticTint {
+            return semanticTint.opacity(isHovered ? 0.20 : 0)
+        }
         switch style {
         case .subtle:
-            theme.textSecondary.opacity(isHovered ? 0.16 : 0)
+            return theme.textSecondary.opacity(isHovered ? 0.16 : 0)
         case .accent:
-            theme.primary.opacity(isHovered ? 0.20 : 0)
+            return theme.primary.opacity(isHovered ? 0.20 : 0)
+        default:
+            return .clear
         }
     }
 }
