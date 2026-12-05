@@ -31,7 +31,7 @@ public struct AppAvatar: View {
             .brightness(isHovering ? 0.08 : 0)
             .shadow(color: tint.opacity(isHovering ? 0.3 : 0), radius: isHovering ? 6 : 0, y: 2)
             .animation(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference), value: isHovering)
-            .onHover { hovering in
+            .appHover { hovering in
                 AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                     isHovering = hovering
                 }

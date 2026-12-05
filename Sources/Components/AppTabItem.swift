@@ -114,7 +114,7 @@ public struct AppTabItem: View {
             borderColor: isSelected ? theme.primary.opacity(0.35) : nil
         )
         .contentShape(Rectangle())
-        .onHover { hovering in
+        .appHover { hovering in
             AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                 isHovered = hovering
             }

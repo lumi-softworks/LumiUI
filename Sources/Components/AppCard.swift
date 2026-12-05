@@ -120,7 +120,7 @@ public struct AppCard<Content: View>: View {
                 y: isHovering ? 6 : 2
             )
             .animation(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference), value: isHovering)
-            .onHover { hovering in
+            .appHover { hovering in
                 AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                     isHovering = hovering
                 }
@@ -135,7 +135,7 @@ public struct AppCard<Content: View>: View {
             .overlay(subtleBorder)
             .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
             .animation(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference), value: isHovering)
-            .onHover { hovering in
+            .appHover { hovering in
                 AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                     isHovering = hovering
                 }

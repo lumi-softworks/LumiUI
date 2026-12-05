@@ -147,7 +147,7 @@ private struct AppHoverScaleModifier: ViewModifier {
                 LumiMotion.enabled(.easeOut(duration: duration), preference: motionPreference),
                 value: isHovering
             )
-            .onHover { hovering in
+            .appHover { hovering in
                 LumiMotion.animate(LumiMotion.enabled(.easeOut(duration: duration), preference: motionPreference)) {
                     isHovering = hovering
                 }

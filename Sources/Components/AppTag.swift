@@ -53,7 +53,7 @@ public struct AppTag: View {
         .scaleEffect(isHovered && motionPreference.allowsMotion ? AppUI.Motion.hoverScale : 1)
         .shadow(color: hoverShadowColor, radius: isHovered ? 8 : 0, y: isHovered ? 3 : 0)
         .animation(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference), value: isHovered)
-        .onHover { hovering in
+        .appHover { hovering in
             AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                 isHovered = hovering
             }

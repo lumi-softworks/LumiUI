@@ -47,7 +47,7 @@ public struct CopyMessageButton: View {
         }
         .buttonStyle(.plain)
         .help(LumiUILocalization.string("Copy message content"))
-        .onHover { hovering in
+        .appHover { hovering in
             AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                 isHovered = hovering
             }

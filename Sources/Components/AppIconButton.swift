@@ -58,7 +58,7 @@ public struct AppIconButton: View {
             .scaleEffect(isHovered && motionPreference.allowsMotion ? AppUI.Motion.hoverScale : 1.0)
         }
         .buttonStyle(.plain)
-        .onHover { hovering in
+        .appHover { hovering in
             AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                 isHovered = hovering
             }

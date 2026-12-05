@@ -121,7 +121,7 @@ private struct AppSplitDividerModifier: ViewModifier {
         )
         #else
         Color.clear
-            .onHover { hovering in
+            .appHover { hovering in
                 isHovered = hovering
             }
         #endif

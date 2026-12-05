@@ -104,7 +104,7 @@ public struct AppSettingsRow<Content: View>: View {
                 lineWidth: 1
             )
             .scaleEffect(isHovered && motionPreference.allowsMotion ? AppUI.Motion.rowHoverScale : 1.0)
-            .onHover { hovering in
+            .appHover { hovering in
                 AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                     isHovered = hovering
                 }

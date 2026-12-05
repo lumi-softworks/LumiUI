@@ -13,7 +13,7 @@ public final class HoverCoordinator: ObservableObject {
 
     private var hideWorkItem: DispatchWorkItem?
 
-    public func onHover(id: String, isHovering: Bool) {
+    public func updateHover(id: String, isHovering: Bool) {
         if isHovering {
             hideWorkItem?.cancel()
             hideWorkItem = nil
@@ -115,7 +115,7 @@ public struct StatusBarHoverContainer<Content: View, Detail: View>: View {
             .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             .background(hoverBackground)
             .animation(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference), value: isHovering || isPresented)
-            .onHover { hovering in
+            .appHover { hovering in
                 AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                     isHovering = hovering
                 }
@@ -180,7 +180,7 @@ public struct StatusBarHoverContainer<Content: View, Detail: View>: View {
     private var popoverContent: some View {
         if let detailView {
             detailView
-                .onHover { hovering in
+                .appHover { hovering in
                     if hovering {
                         coordinator.open(id: self.id)
                     }
@@ -262,14 +262,14 @@ public struct HoverableContainerView<Content: View, Detail: View>: View {
         content
             .background(background(isHovering: isPresented))
             .animation(AppUI.Motion.enabled(AppUI.Motion.statusPresentation, preference: motionPreference), value: isPresented)
-            .onHover { hovering in
-                coordinator.onHover(id: self.id, isHovering: hovering)
+            .appHover { hovering in
+                coordinator.updateHover(id: self.id, isHovering: hovering)
             }
             .popover(isPresented: $isPresented, arrowEdge: .leading) {
                 detailView
                     .background(popoverWindowConfigurator)
-                    .onHover { hovering in
-                        coordinator.onHover(id: self.id, isHovering: hovering)
+                    .appHover { hovering in
+                        coordinator.updateHover(id: self.id, isHovering: hovering)
                     }
                     .padding(12)
                     .frame(width: 600)
@@ -439,7 +439,7 @@ public struct SidebarToolbarHoverContainer<Content: View, Detail: View>: View {
             .contentShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
             .background(hoverBackground)
             .animation(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference), value: isHovering || isPresented)
-            .onHover { hovering in
+            .appHover { hovering in
                 AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                     isHovering = hovering
                 }
@@ -492,7 +492,7 @@ public struct SidebarToolbarHoverContainer<Content: View, Detail: View>: View {
     private var popoverContent: some View {
         if let detailView {
             detailView
-                .onHover { hovering in
+                .appHover { hovering in
                     if hovering {
                         coordinator.open(id: self.id)
                     }

@@ -88,7 +88,7 @@ public struct MenuBarActionRow: View {
             Rectangle()
                 .fill(isHovering ? Color.accentColor.opacity(0.16) : Color.clear)
         )
-        .onHover { hovering in
+        .appHover { hovering in
             isHovering = hovering
         }
     }

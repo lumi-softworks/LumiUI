@@ -77,7 +77,7 @@ public struct AppSegmentedControl: View {
         .accessibilityLabel(options[index])
         .accessibilityValue(isSelected ? "selected" : "not selected")
         .accessibilityIdentifierIfPresent(accessibilityIdentifiers.flatMap { $0.indices.contains(index) ? $0[index] : nil })
-        .onHover { hovering in
+        .appHover { hovering in
             guard motionPreference.allowsMotion else {
                 hoveredIndex = hovering ? index : (hoveredIndex == index ? nil : hoveredIndex)
                 return

@@ -73,7 +73,7 @@ public struct AppSettingRow<Content: View, TitleSuffix: View>: View {
             #endif
         }
         #if os(macOS) || os(visionOS)
-        .onHover { hovering in
+        .appHover { hovering in
             isHovered = hovering
         }
         .pressAction { pressed in

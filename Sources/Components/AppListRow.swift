@@ -61,7 +61,7 @@ public struct AppListRow<Content: View>: View {
             .scaleEffect(isHovered && motionPreference.allowsMotion ? AppUI.Motion.rowHoverScale : 1.0)
             .shadow(color: Color.black.opacity(isHovered ? 0.06 : 0), radius: isHovered ? 8 : 0, y: isHovered ? 3 : 0)
             .contentShape(Rectangle())
-            .onHover { hovering in
+            .appHover { hovering in
                 AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                     isHovered = hovering
                 }

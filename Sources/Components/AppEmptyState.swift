@@ -125,7 +125,7 @@ public struct AppEmptyState: View {
                     .foregroundColor(iconColor)
                     .scaleEffect(isHovering && showsHoverAnimation && motionPreference.allowsMotion ? AppUI.Motion.hoverScale : 1.0)
                     .animation(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference), value: isHovering)
-                    .onHover { hovering in
+                    .appHover { hovering in
                         guard showsHoverAnimation else { return }
                         AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                             isHovering = hovering

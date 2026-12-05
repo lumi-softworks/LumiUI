@@ -15,7 +15,7 @@ public struct GlassRow<Content: View>: View {
             .background(rowBackground)
             .overlay(rowBorder)
             .contentShape(Rectangle())
-            .onHover { hovering in
+            .appHover { hovering in
                 AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                     isHovering = hovering
                 }

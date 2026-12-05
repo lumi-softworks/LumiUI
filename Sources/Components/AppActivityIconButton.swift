@@ -56,7 +56,7 @@ public struct AppActivityIconButton: View {
         .buttonStyle(.plain)
         .help(label)
         .animation(LumiMotion.enabled(LumiMotion.selection, preference: motionPreference), value: isActive)
-        .onHover { hovering in
+        .appHover { hovering in
             LumiMotion.animate(LumiMotion.enabled(LumiMotion.hover, preference: motionPreference)) {
                 isHovered = hovering
             }

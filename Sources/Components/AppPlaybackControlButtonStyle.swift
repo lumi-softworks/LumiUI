@@ -30,7 +30,7 @@ private struct AppPlaybackControlButtonLabel: View {
             .animation(LumiMotion.enabled(LumiMotion.press, preference: motionPreference), value: configuration.isPressed)
             .animation(LumiMotion.enabled(LumiMotion.hover, preference: motionPreference), value: isHovering)
             #if os(macOS) || os(visionOS)
-            .onHover { isHovering = $0 }
+            .appHover { isHovering = $0 }
             #endif
     }
 }

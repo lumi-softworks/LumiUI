@@ -152,7 +152,7 @@ public struct AppButton: View {
         .disabled(isDisabled)
         .opacity(isDisabled && style != .primary ? 0.5 : 1.0)
         .scaleEffect(isEffectivelyHovered && motionPreference.allowsMotion ? AppUI.Motion.hoverScale : 1.0)
-        .onHover { hovering in
+        .appHover { hovering in
             AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                 isHovered = hovering && !isDisabled
             }

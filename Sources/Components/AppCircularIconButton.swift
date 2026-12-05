@@ -58,7 +58,7 @@ public struct AppCircularIconButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(accessibilityLabel ?? systemImage)
-        .onHover { hovering in
+        .appHover { hovering in
             AppUI.Motion.animate(
                 AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)
             ) {

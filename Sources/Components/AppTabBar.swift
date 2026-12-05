@@ -104,7 +104,7 @@ private struct AppTabButton: View {
         }
         .buttonStyle(.plain)
         .help(title)
-        .onHover { hovering in
+        .appHover { hovering in
             AppUI.Motion.animate(AppUI.Motion.enabled(AppUI.Motion.hover, preference: motionPreference)) {
                 isHovered = hovering
             }

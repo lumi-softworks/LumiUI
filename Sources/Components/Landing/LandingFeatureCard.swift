@@ -59,7 +59,7 @@ public struct LandingFeatureCard: View {
         )
         .scaleEffect(isHovering && motionPreference.allowsMotion ? LumiMotion.hoverScale : 1.0)
         .animation(LumiMotion.enabled(LumiMotion.hover, preference: motionPreference), value: isHovering)
-        .onHover { hovering in
+        .appHover { hovering in
             LumiMotion.animate(LumiMotion.enabled(LumiMotion.hover, preference: motionPreference)) {
                 isHovering = hovering
             }
